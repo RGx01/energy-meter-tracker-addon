@@ -1,5 +1,19 @@
 # Changelog
  
+## [4.5.26] — 2026-12-01
+
+*Time to move to EMT.*
+
+v4 is no longer supported, and this is its last release. [EMT](https://github.com/RGx01/EMT), its successor,
+is a new add-on that installs beside this one and brings your history across.
+
+### Changed
+
+- **A banner on every page says it's time to move, with the steps.** Click it for them: install EMT, take
+  a backup in v4, download it to your computer, and restore it in EMT. It has no Dismiss button.
+- **The add-on store marks v4 as Deprecated.** Updates still arrive as before, and nothing else changes:
+  v4 keeps recording, pricing and settling as it did.
+
 ## [4.5.25] — 2026-11-04
 
 *The tariff you are on today.*

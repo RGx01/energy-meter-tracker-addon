@@ -1,7 +1,9 @@
 name: "Energy Meter Tracker"
-description: "Electricity metering engine with configurable reconciliation periods, sub-meter support, gap filling, and billing charts"
-version: "4.5.25"
+description: "No longer supported: move to EMT, its successor (github.com/RGx01/EMT). Your history comes with you."
+version: "4.5.26"
 slug: "energy_meter_tracker"
+# The add-on store labels it Deprecated; installs keep updating.
+stage: deprecated
 init: false
 startup: application
 boot: auto
