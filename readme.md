@@ -17,14 +17,25 @@
 
 A Home Assistant add-on that records your electricity usage in precise configurable intervals — matching your energy supplier's meter reconciliation period for accurate billing.
 
-> 📣 **EMT, the successor to this add-on, is in public beta.** [EMT](https://github.com/RGx01/EMT) is a
-> new add-on, not an upgrade: it installs beside this one (its own slug `emt`, port 8098) and can bring
-> your v4 history across from a v4 backup taken on **4.5.23 or later**. To try it, add
-> `https://github.com/RGx01/EMT` to the add-on store's repositories and follow its
-> [Coming from v4](https://github.com/RGx01/EMT#coming-from-v4). It is a beta — expect rough edges,
-> and please report them on [EMT's issues](https://github.com/RGx01/EMT/issues).
+> ⚠️ **v4 is no longer supported. Time to move to [EMT](https://github.com/RGx01/EMT), its successor.**
+> 4.5.26 is the last release: no further fixes or updates. EMT is a new add-on, not an upgrade. It
+> installs beside this one (its own slug `emt`, port 8098) and brings your v4 history across.
 >
-> **v4 now takes critical fixes only** — data loss, crash-on-start, or a pricing error.
+> [![Add EMT's repository to your Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FRGx01%2FEMT)
+>
+> 1. **Install EMT.** Add its repository with the button above, or **Settings → Add-ons → Add-on store →
+>    ⋮ → Repositories** and `https://github.com/RGx01/EMT`. Then install **EMT — Energy Meter Tracker**
+>    and start it.
+> 2. **Take a v4 backup.** In v4's **Data Management**, press **💾 Backup Now**.
+> 3. **Download it to your computer.** Press **⬇ Download** on that backup. It saves a `.zip`.
+> 4. **Restore it in EMT.** Open EMT, choose **Restore from an Energy Meter Tracker backup** and pick the
+>    `.zip`.
+>
+> Run both side by side for as long as you like, and stop v4 when you're happy. Running in Docker
+> without Home Assistant's add-on store? See EMT's
+> [Standalone Docker](https://github.com/RGx01/EMT#standalone-docker) and
+> [Coming from v4](https://github.com/RGx01/EMT#coming-from-v4). Questions go to
+> [EMT's issues](https://github.com/RGx01/EMT/issues).
 
 ---
 

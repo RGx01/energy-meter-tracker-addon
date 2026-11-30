@@ -185,6 +185,29 @@
     .notif.critical{ background: rgba(220,60,60,0.18); color: #e05555;
                      border-bottom-color: rgba(220,60,60,0.45); }
     @media (max-width: 768px) { .notif { padding: 9px 14px; font-size: 12px; } }
+
+    /* ── Move to EMT (4.5.26): v4 is no longer supported. Always shown, never dismissed;
+       the steps open in place. Plain HTML, so it shows whatever else on the page fails. */
+    .move-banner { flex: 0 0 auto; background: rgba(230,160,30,0.16); color: #e0a020;
+      border-bottom: 1px solid rgba(230,160,30,0.35); font-size: 13px; }
+    .move-banner summary { padding: 10px 24px; cursor: pointer; list-style: none; }
+    .move-banner summary::-webkit-details-marker { display: none; }
+    .move-banner summary .more { text-decoration: underline; font-weight: 600; white-space: nowrap; }
+    .move-banner[open] summary .more { display: none; }
+    .move-banner .steps { padding: 0 24px 14px; color: var(--text); line-height: 1.55; }
+    .move-banner ol { margin: 6px 0 10px; padding-left: 22px; }
+    .move-banner li { margin-bottom: 6px; }
+    .move-banner a { color: #e0a020; font-weight: 600; }
+    .move-banner code { font-family: var(--mono); font-size: 12px; }
+    .move-banner .add-repo { display: inline-block; margin: 4px 0; padding: 5px 12px; border-radius: 6px;
+      background: #e0a020; color: #111; text-decoration: none; }
+    .move-banner .note { color: var(--muted); font-size: 12px; }
+    [data-theme="light"] .move-banner,
+    [data-theme="light"] .move-banner a:not(.add-repo) { color: #8a5a00; }
+    @media (max-width: 768px) {
+      .move-banner summary { padding: 9px 14px; font-size: 12px; }
+      .move-banner .steps { padding: 0 14px 12px; font-size: 12px; }
+    }
     .meter-reset-banner.visible { display: flex; }
     .meter-reset-banner a { color: #fff; font-weight: 600; text-decoration: underline; }
     .meter-reset-banner button { background: rgba(0,0,0,0.2); border: none; color: #fff;
@@ -545,6 +568,31 @@
     {% block subbar %}{% endblock %}
     <!-- BL-6: global notification region — in flow, below the topbar, above the
          scrolling content. Messages push content down rather than covering it. -->
+    <details class="move-banner" id="move-banner">
+      <summary>⚠️ <strong>Energy Meter Tracker v4 is no longer supported. Time to move to EMT.</strong>
+        Your history comes with you. <span class="more">How to move →</span></summary>
+      <div class="steps">
+        <a href="https://github.com/RGx01/EMT" target="_blank" rel="noopener">EMT</a> is v4's successor, a new
+        app that installs beside this one. v4 gets no further updates.
+        <ol>
+          <li><strong>Install EMT.</strong> Add EMT's repository to Home Assistant:<br>
+            <a class="add-repo" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FRGx01%2FEMT" target="_blank" rel="noopener">Add EMT's repository to Home Assistant</a><br>
+            <span class="note">or <strong>Settings → Add-ons → Add-on store → ⋮ → Repositories</strong> and add
+            <code>https://github.com/RGx01/EMT</code>.</span>
+            Then install <strong>EMT — Energy Meter Tracker</strong> and start it.</li>
+          <li><strong>Take a v4 backup.</strong> In this add-on's
+            <a href="{{ url_for('data_management_page') }}">Data Management</a>, press <strong>💾 Backup Now</strong>.</li>
+          <li><strong>Download it to your computer.</strong> Under the backups on the same page, press
+            <strong>⬇ Download</strong> on the one you just took. It saves a <code>.zip</code>.</li>
+          <li><strong>Restore it in EMT.</strong> Open EMT and choose <strong>Restore from an Energy Meter Tracker
+            backup</strong>, then pick the <code>.zip</code>. EMT checks it before anything is written.</li>
+        </ol>
+        <span class="note">You can run v4 and EMT side by side and compare; stop v4 when you're happy.
+        Running in Docker without Home Assistant's app store? See EMT's
+        <a href="https://github.com/RGx01/EMT#standalone-docker" target="_blank" rel="noopener">Standalone Docker</a>
+        and <a href="https://github.com/RGx01/EMT#coming-from-v4" target="_blank" rel="noopener">Coming from v4</a>.</span>
+      </div>
+    </details>
     <div class="notif-region" id="notif-region"></div>
     <div class="content">
       {% block content %}{% endblock %}
